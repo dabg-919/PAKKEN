@@ -19,7 +19,7 @@ import numpy as np
             #Randomly select values from the observations
 
     #FOR each sample:
-        #Evaluate the user-defined function
+        #Evaluate the function
         #Store the result
 
     #RETURN all calculated results
@@ -50,11 +50,13 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
 
     for place in input:
         distribution = place[0]
-        elif distribution == "normal":
+
+        if distribution == "normal":
             mean = place[1]
             sigma = place[2]
 
             values = rng.normal(mean, sigma, n)
+
         elif distribution == "poisson":
             lam = place[1]
 
@@ -63,7 +65,7 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
         elif distribution == "constant":
             value = place[1]
 
-            values = np.full(n_samples, value) #gives an array with the same value repeated n times
+            values = np.full(n, value) #gives an array with the same value repeated n times
         
         elif distribution == "empirical":
             observations = place[1]
