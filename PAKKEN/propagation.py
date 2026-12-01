@@ -56,7 +56,6 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
             sigma = place[2]
 
             values = rng.normal(mean, sigma, n)
-
         elif distribution == "poisson":
             lam = place[1]
 
