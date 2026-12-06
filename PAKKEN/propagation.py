@@ -19,8 +19,8 @@ import numpy as np
             #Randomly select values from the observations
 
     #FOR each sample:
-        #Evaluate the function
-        #Store the result
+        #Evaluates the function
+        #Stores the result
 
     #RETURN all calculated results
 

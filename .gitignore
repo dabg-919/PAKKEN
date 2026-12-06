@@ -12,3 +12,5 @@ data/method_durations.txt
 instruction-part2.md
 Screenshot_assignment_1.1.png
 **/__pycache__/
+.DS_Store
+.gitignore
