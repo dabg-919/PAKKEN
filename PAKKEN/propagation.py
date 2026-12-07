@@ -41,7 +41,7 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
 
     Args:
         rng: NumPy random number generator.
-        input: List of tuples specifying the input distributions
+        input: List specifying the input distributions (Here included: "normal", "poisson", "constant", "empirical", "uniform")
             and their parameters.
         function: Function that takes the generated
             input values and returns a numerical result.
@@ -81,7 +81,7 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
             low = place[1]
             high = place[2]
 
-            values = rng.choice(low,high, n)
+            values = rng.uniform(low,high, n)
         
         f_samples.append(values) #Saving the distribution output
     
