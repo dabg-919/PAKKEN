@@ -69,7 +69,7 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
         elif distribution == "empirical":
             observations = place[1]
 
-            values = rng.choise(observations, size = n) #gives an array with random observations from the list
+            values = rng.choice(observations, size = n) #gives an array with random observations from the list
         
         f_samples.append(values) #Saving the distribution output
     
