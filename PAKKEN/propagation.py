@@ -24,6 +24,12 @@ import numpy as np
 
     #RETURN all calculated results
 
+###########################
+# Now i need to add a new functionality for task 9
+# Its the np.random.uniform package i will use, it needs an interval (low,high) and a size for the resulting sample
+# so its input onto montecarlo would look like: input = [("uniform", low, high)
+
+############################
 
 #I want to define a function where i can input the type of distribution, the function to distribute over, and the variables
 #So our montecarlo inputs will be a random number generator, a list, a function so we use callable and the ammount of simulations we want. It will return an array 
@@ -70,6 +76,12 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
             observations = place[1]
 
             values = rng.choice(observations, size = n) #gives an array with random observations from the list
+
+        elif distribution == "uniform":
+            low = place[1]
+            high = place[2]
+
+            values = rng.choice(low,high, n)
         
         f_samples.append(values) #Saving the distribution output
     
