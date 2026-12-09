@@ -45,7 +45,7 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
             and their parameters.
         function: Function that takes the generated
             input values and returns a numerical result.
-        n_samples: Number of Monte Carlo samples to generate.
+        n: Number of Monte Carlo samples to generate.
 
     Returns:
         NumPy array containing all propagated sample values.
