@@ -3,26 +3,26 @@ import numpy as np
 
 # montecarlo(rng, inputs, function, n_samples):
 
-    # Empty list for the samples
+    # empty list for the samples
 
-    #FOR each input distribution:
-        #IF distribution is constant:
-            #Generate constant values
+    #for each input distribution:
+        #if distribution is constant:
+            #generate constant values
 
-        #IF distribution is normal:
-            #Generate normally distributed values
+        #if distribution is normal:
+            #generate normally distributed values
 
-        #IF distribution is poisson:
-            #Generate poisson distributed values
+        #if distribution is poisson:
+            #generate poisson distributed values
 
-        #IF distribution is empirical:
-            #Randomly select values from the observations
+        #if distribution is empirical:
+            #randomly select values from the observations
 
-    #FOR each sample:
-        #Evaluates the function
-        #Stores the result
+    #for each sample:
+        #evaluates the function
+        #stores the result
 
-    #RETURN all calculated results
+    #return all calculated results
 
 ###########################
 # Now i need to add a new functionality for task 9
