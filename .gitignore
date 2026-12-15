@@ -2,16 +2,6 @@
 **/*.egg-info
 .vscode/
 .venv/
-media/detector.png
 .gitignore
-media/labwork.png
-media/inlet.png
-.gitignore
-.gitignore
-data/method_durations.txt
-instruction-part2.md
-Screenshot_assignment_1.1.png
-**/__pycache__/
-.DS_Store
-.gitignore
+instruction-part3.md
 .DS_Store
