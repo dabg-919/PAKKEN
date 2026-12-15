@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "PAKKEN" # edit
+version = "0.1.0" # standard for first iteration of projects under development
+description = "Mandatory project for DatF - This project is for a Monte Carlo Uncertainty Propagation Package, " # edit
+requires-python = ">=3.10" # indicate to conda/pip what version of python your package is compatible with
+
+authors = [
+    { name = "Daniel Blanco", email = "dabg@adm.ku.dk" }, # edit
+]
