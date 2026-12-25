@@ -10,7 +10,9 @@ This makes it possible to estimate the resulting distribution, the mean, and its
 ## Installation
 - First clone the repository from GitHub to a folder using the Terminal:
 
-git clone https://github.com/dabg-919/PAKKEN.git
+```python
+"git clone https://github.com/dabg-919/PAKKEN.git"
+```
 
 - Then activate your conda environment: 
 
@@ -20,7 +22,9 @@ git clone https://github.com/dabg-919/PAKKEN.git
 
 - Navigate to the folder that contains the downloaded pyproject.toml file, and install the package using:
 
-pip install -e .
+```python
+"pip install -e ."
+```
 
 ## Main API
 The package uses a class of input called RandomInput(). Every input class has a sample() method that takes a NumPy random number generator (rng) and returns a sampled value. 
