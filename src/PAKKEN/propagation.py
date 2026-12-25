@@ -1,50 +1,32 @@
 from collections.abc import Callable
 import numpy as np
+from .kinds import RandomInput
 
-# montecarlo(rng, inputs, function, n_samples):
+#The pseudocode for this new version of my montecarlo package will be a bit simpler
+#def montecarlo(rng: np.random.Generator, inputs: list[Randominput], function: Callable, n:int)-> np.ndarray:
+#Empty list for samples that have been used in the desired function = []
+#for the requiered ammount of samples:
+#   empty list for generated value
+#   for every space in the input list:
+#       generate a sample using the inputs sample method and the random number generator
+#       save the sample in the empty list
+#   use the inputed function on the sample list
+#   save the result in the empty list from the begining
+#return the list with the function output
 
-    # empty list for the samples
 
-    #for each input distribution:
-        #if distribution is constant:
-            #generate constant values
-
-        #if distribution is normal:
-            #generate normally distributed values
-
-        #if distribution is poisson:
-            #generate poisson distributed values
-
-        #if distribution is empirical:
-            #randomly select values from the observations
-
-    #for each sample:
-        #evaluates the function
-        #stores the result
-
-    #return all calculated results
-
-###########################
-# Now i need to add a new functionality for task 9
-# Its the np.random.uniform package i will use, it needs an interval (low,high) and a size for the resulting sample
-# so its input onto montecarlo would look like: input = [("uniform", low, high)
-
-############################
-
-#I want to define a function where i can input the type of distribution, the function to distribute over, and the variables
-#So our montecarlo inputs will be a random number generator, a list, a function so we use callable and the ammount of simulations we want. It will return an array 
-# A list could look like this inputs = [("normal", 10.0, 2.0),("poisson", 3.0),("constant", 5.0),("empirical", [1, 2, 3, 4, 5])]
-def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..., float], n:int) -> np.ndarray:
+def montecarlo(rng: np.random.Generator, inputs: list[RandomInput], function: Callable[..., float], n: int) -> np.ndarray:
     """
     Propagate uncertainties through self defined function
     using Monte Carlo!
 
     Args:
         rng: NumPy random number generator.
-        input: List specifying the input distributions (Here included: "normal", "poisson", "constant", "empirical", "uniform")
-            and their parameters.
-        function: Function that takes the generated
-            input values and returns a numerical result.
+
+        inputs: List of RandomInput objects used to generate random samples. Includes Normal, Poisson, Constant, Empirical and Uniform. Custom inputs can also be used by implementing the Model sample method.
+
+        function: Function that takes the generated input values and returns a numerical result.
+
         n: Number of Monte Carlo samples to generate.
 
     Returns:
@@ -52,41 +34,19 @@ def montecarlo(rng: np.random.Generator, input:list[tuple], function:Callable[..
     """
     f_samples = []
 
-    #Lets check the input with a for and if-loops and define the different places for input for the different accepted distributions
+    for i in range(n):
 
-    for place in input:
-        distribution = place[0]
+        values = []
 
-        if distribution == "normal":
-            mean = place[1]
-            sigma = place[2]
+        for input in inputs:
 
-            values = rng.normal(mean, sigma, n)
-        elif distribution == "poisson":
-            lam = place[1]
+            sample = input.sample(rng)
+            values.append(sample)
 
-            values = rng.poisson(lam, n) 
-        
-        elif distribution == "constant":
-            value = place[1]
-
-            values = np.full(n, value) #gives an array with the same value repeated n times
-        
-        elif distribution == "empirical":
-            observations = place[1]
-
-            values = rng.choice(observations, size = n) #gives an array with random observations from the list
-
-        elif distribution == "uniform":
-            low = place[1]
-            high = place[2]
-
-            values = rng.uniform(low,high, n)
-        
-        f_samples.append(values) #Saving the distribution output
+        results = function(*values) #The star packs the list out if the result of the simulation is a list of arrays
     
-    #Now we will input the results in the chosen function
-
-    results = function(*f_samples) #The star packs the list out if the result of the simulation is a list of arrays
-
-    return results
+        f_samples.append(results) #Saving the distribution output
+    
+    #Now we will save the results
+    
+    return np.array(f_samples)
