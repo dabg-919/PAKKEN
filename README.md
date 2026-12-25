@@ -14,7 +14,9 @@ git clone https://github.com/dabg-919/PAKKEN.git
 
 - Then activate your conda environment: 
 
-conda activate <YOUR ENVIRONMENT>
+```python
+"conda activate <YOUR ENVIRONMENT>"
+```
 
 - Navigate to the folder that contains the downloaded pyproject.toml file, and install the package using:
 
